@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10121c">
+<title>Text Encryptor ULTRA 4.0</title>
+
+<style>
+:root {
+ --bg:#10121c;
+ --panel:#1a1e2d;
+ --panel2:#242a3c;
+ --border:#343c54;
+ --text:#f5f5ff;
+ --muted:#9da5bd;
+ --accent:#9275ff;
+ --green:#35d6a0;
+ --red:#ff647f;
+}
+
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ transition:.2s;
+}
+
+body.light {
+ --bg:#eef0f8;
+ --panel:#ffffff;
+ --panel2:#e8eaf4;
+ --border:#d5d9e8;
+ --text:#20243a;
+ --muted:#68708a;
+ --accent:#7056df;
+}
+
+button,input,textarea {font:inherit}
+
+button {
+ cursor:pointer;
+ border:0;
+ border-radius:10px;
+ padding:12px 16px;
+ transition:.2s;
+}
+
+button:hover {filter:brightness(1.15)}
+button:disabled {opacity:.5;cursor:wait}
+
+.app {
+ width:min(1100px,100%);
+ margin:auto;
+ padding:20px;
+}
+
+header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:22px;
+}
+
+.logo {
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.logo span {color:var(--accent)}
+
+.subtitle {
+ font-size:11px;
+ color:var(--muted);
+ margin-top:7px;
+ letter-spacing:2px;
+}
+
+.actions-top {
+ display:flex;
+ gap:8px;
+}
+
+.btn {
+ background:var(--panel2);
+ color:var(--text);
+}
+
+.primary {
+ background:var(--accent);
+ color:white;
+}
+
+.encrypt-btn {
+ background:#6951d5;
+ color:white;
+}
+
+.decrypt-btn {
+ background:#167c61;
+ color:white;
+}
+
+.danger {
+ background:#983c58;
+ color:white;
+}
+
+main {
+ margin-top:18px;
+ display:grid;
+ grid-template-columns:1fr;
+ gap:16px;
+}
+
+.card {
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:22px;
+}
+
+h2 {
+ font-size:19px;
+ margin:0 0 8px;
+}
+
+.description {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+ margin-bottom:20px;
+}
+
+.security {
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:14px;
+ background:var(--panel2);
+ border-radius:11px;
+ margin-bottom:20px;
+}
+
+.security-icon {
+ font-size:25px;
+}
+
+.security small {
+ color:var(--muted);
+ display:block;
+ margin-top:4px;
+}
+
+.field {
+ margin-bottom:17px;
+}
+
+label {
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+input,textarea {
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid var(--border);
+ background:var(--bg);
+ color:var(--text);
+ outline:none;
+}
+
+input:focus,textarea:focus {
+ border-color:var(--accent);
+}
+
+textarea {
+ min-height:190px;
+ resize:vertical;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.password-row {
+ display:flex;
+ gap:8px;
+}
+
+.password-row input {
+ min-width:0;
+}
+
+.password-row button {
+ background:var(--panel2);
+ color:var(--text);
+ white-space:nowrap;
+}
+
+.editor-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+
+.editor-title {
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:9px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.editor-title span:last-child {
+ color:var(--muted);
+ font-weight:normal;
+}
+
+.main-actions {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+
+.main-actions button {
+ flex:1;
+ min-width:145px;
+}
+
+.status {
+ padding:13px;
+ background:var(--panel2);
+ border-radius:10px;
+ margin-top:15px;
+ font-size:13px;
+ line-height:1.5;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
+
+.status.success {color:var(--green)}
+.status.error {color:var(--red)}
+
+.file-actions {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:14px;
+}
+
+input[type=file] {
+ font-size:12px;
+}
+
+.info-grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.info-item {
+ padding:15px;
+ border-radius:10px;
+ background:var(--panel2);
+}
+
+.info-item b {
+ display:block;
+ font-size:13px;
+ margin-bottom:6px;
+}
+
+.info-item small {
+ color:var(--muted);
+ font-size:11px;
+}
+
+footer {
+ text-align:center;
+ color:var(--muted);
+ padding:25px;
+ font-size:11px;
+}
+
+.toast {
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;
+ pointer-events:none;
+ background:var(--accent);
+ color:white;
+ padding:13px 20px;
+ border-radius:10px;
+ transition:.2s;
+ z-index:10;
+}
+
+.toast.show {
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+@media(max-width:650px) {
+ .app {padding:10px}
+ header {padding:16px}
+ .logo {font-size:19px}
+ .card {padding:15px}
+ .editor-grid {grid-template-columns:1fr}
+ .info-grid {grid-template-columns:1fr}
+ .main-actions {flex-direction:column}
+ .main-actions button {width:100%}
+ textarea {min-height:150px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+ <div>
+  <div class="logo">🔐 TEXT <span>ENCRYPTOR</span></div>
+  <div class="subtitle">ULTRA SECURITY • VERSION 4.0</div>
+ </div>
+
+ <div class="actions-top">
+  <button class="btn" onclick="toggleTheme()">☀ / ☾</button>
+  <button class="btn" onclick="showSecurityInfo()">🛡 Захист</button>
+ </div>
+</header>
+
+<main>
+
+<section class="card">
+
+<h2>Захищене шифрування</h2>
+
+<p class="description">
+Шифруй повідомлення за допомогою AES-256-GCM.
+Для кожного повідомлення створюються нові випадкові параметри.
+</p>
+
+<div class="security">
+ <div class="security-icon">🛡️</div>
+ <div>
+  <b>AES-256-GCM ACTIVE</b>
+  <small>PBKDF2 • SHA-256 • 600 000 ітерацій</small>
+ </div>
+</div>
+
+<div class="field">
+ <label>ПАРОЛЬ ДЛЯ ШИФРУВАННЯ</label>
+
+ <div class="password-row">
+  <input
+   id="password"
+   type="password"
+   placeholder="Створи довгий унікальний пароль"
+   autocomplete="new-password"
+  >
+  <button onclick="togglePassword()">👁</button>
+ </div>
+</div>
+
+<div class="field">
+ <label>ПІДТВЕРДЖЕННЯ ПАРОЛЯ (ДЛЯ ШИФРУВАННЯ)</label>
+ <input
+  id="confirm"
+  type="password"
+  placeholder="Повтори пароль"
+  autocomplete="new-password"
+ >
+</div>
+
+<div class="editor-grid">
+
+ <div>
+  <div class="editor-title">
+   <span>📝 Вхідний текст</span>
+   <span id="inputCount">0</span>
+  </div>
+
+  <textarea
+   id="input"
+   placeholder="Введи секретне повідомлення..."
+  ></textarea>
+ </div>
+
+ <div>
+  <div class="editor-title">
+   <span>🔒 Результат</span>
+   <span id="outputCount">0</span>
+  </div>
+
+  <textarea
+   id="output"
+   placeholder="Тут з'явиться результат..."
+  ></textarea>
+ </div>
+
+</div>
+
+<div class="main-actions">
+
+ <button class="encrypt-btn" id="encryptButton"
+  onclick="encryptText()">
+  🔐 ЗАШИФРУВАТИ
+ </button>
+
+ <button class="decrypt-btn" id="decryptButton"
+  onclick="decryptText()">
+  🔓 РОЗШИФРУВАТИ
+ </button>
+
+ <button class="btn" onclick="copyResult()">
+  📋 КОПІЮВАТИ
+ </button>
+
+ <button class="danger" onclick="clearAll()">
+  🗑 ОЧИСТИТИ
+ </button>
+
+</div>
+
+<div id="status" class="status">
+ Очікування операції. Введи текст і пароль.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>📁 Файловий менеджер</h2>
+
+<p class="description">
+Можна імпортувати повідомлення або зберігати зашифровані результати.
+</p>
+
+<div class="field">
+ <label>ЗАВАНТАЖИТИ ТЕКСТОВИЙ ФАЙЛ</label>
+ <input type="file" id="fileInput" accept=".txt,.json,text/plain,application/json">
+</div>
+
+<div class="file-actions">
+ <button class="primary" onclick="downloadResult()">
+  💾 ЗБЕРЕГТИ РЕЗУЛЬТАТ
+ </button>
+
+ <button class="btn" onclick="downloadInput()">
+  📄 ЗБЕРЕГТИ ОРИГІНАЛ
+ </button>
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>⚙️ Криптографічна система</h2>
+
+<div class="info-grid">
+
+ <div class="info-item">
+  <b>AES-256-GCM</b>
+  <small>Симетричне шифрування та перевірка цілісності.</small>
+ </div>
+
+ <div class="info-item">
+  <b>PBKDF2</b>
+  <small>Створення ключа з пароля.</small>
+ </div>
+
+ <div class="info-item">
+  <b>SHA-256</b>
+  <small>Хеш-функція для виведення ключа.</small>
+ </div>
+
+ <div class="info-item">
+  <b>Random Salt</b>
+  <small>Випадкова сіль для кожного повідомлення.</small>
+ </div>
+
+ <div class="info-item">
+  <b>Random IV</b>
+  <small>Унікальний вектор ініціалізації.</small>
+ </div>
+
+ <div class="info-item">
+  <b>Authentication</b>
+  <small>Перевірка цілісності зашифрованих даних.</small>
+ </div>
+
+</div>
+
+<div class="status">
+ Пароль не записується у файл, не зберігається в історії та не надсилається на сервер.
+</div>
+
+</section>
+
+</main>
+
+<footer>
+ TEXT ENCRYPTOR ULTRA 4.0<br>
+ CLIENT-SIDE ENCRYPTION PLATFORM
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ====================================
+// НАЛАШТУВАННЯ КРИПТОГРАФІЇ
+// ====================================
+
+const ITERATIONS = 600000;
+const SALT_LENGTH = 16;
+const IV_LENGTH = 12;
+const KEY_LENGTH = 256;
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder("utf-8", {fatal:true});
+
+const $ = id => document.getElementById(id);
+
+let busy = false;
+
+
+// ====================================
+// ПЕРЕВІРКА ПІДТРИМКИ WEB CRYPTO
+// ====================================
+
+function cryptoAvailable() {
+ return !!(
+  window.isSecureContext &&
+  window.crypto &&
+  window.crypto.subtle
+ );
+}
+
+
+// ====================================
+// BASE64
+// ====================================
+
+function toBase64(bytes) {
+ let binary = "";
+
+ for(const byte of bytes) {
+  binary += String.fromCharCode(byte);
+ }
+
+ return btoa(binary);
+}
+
+function fromBase64(value) {
+ const binary = atob(value);
+
+ const bytes = new Uint8Array(binary.length);
+
+ for(let i=0;i<binary.length;i++) {
+  bytes[i] = binary.charCodeAt(i);
+ }
+
+ return bytes;
+}
+
+
+// ====================================
+// СТВОРЕННЯ КРИПТОГРАФІЧНОГО КЛЮЧА
+// ====================================
+
+async function deriveKey(password,salt) {
+
+ const passwordBytes = encoder.encode(password);
+
+ const material = await crypto.subtle.importKey(
+  "raw",
+  passwordBytes,
+  "PBKDF2",
+  false,
+  ["deriveKey"]
+ );
+
+ return await crypto.subtle.deriveKey(
+  {
+   name:"PBKDF2",
+   salt:salt,
+   iterations:ITERATIONS,
+   hash:"SHA-256"
+  },
+  material,
+  {
+   name:"AES-GCM",
+   length:KEY_LENGTH
+  },
+  false,
+  ["encrypt","decrypt"]
+ );
+}
+
+
+// ====================================
+// ПОВІДОМЛЕННЯ СТАТУСУ
+// ====================================
+
+function status(message,type="") {
+ const el = $("status");
+
+ el.textContent = message;
+ el.className = "status " + type;
+}
+
+function toast(message) {
+ const el = $("toast");
+
+ el.textContent = message;
+ el.classList.add("show");
+
+ clearTimeout(toast.timer);
+
+ toast.timer = setTimeout(
+  () => el.classList.remove("show"),
+  2500
+ );
+}
+
+
+// ====================================
+// КЕРУВАННЯ КНОПКАМИ
+// ====================================
+
+function setBusy(value) {
+ busy = value;
+
+ $("encryptButton").disabled = value;
+ $("decryptButton").disabled = value;
+
+ $("encryptButton").textContent =
+  value ? "⏳ ОБРОБКА..." : "🔐 ЗАШИФРУВАТИ";
+
+ $("decryptButton").textContent =
+  value ? "⏳ ОБРОБКА..." : "🔓 РОЗШИФРУВАТИ";
+}
+
+
+// ====================================
+// ШИФРУВАННЯ
+// ====================================
+
+async function encryptText() {
+
+ if(busy) return;
+
+ if(!cryptoAvailable()) {
+  status(
+   "Помилка: потрібен браузер із підтримкою Web Crypto та HTTPS.",
+   "error"
+  );
+  return;
+ }
+
+ const password = $("password").value;
+ const confirm = $("confirm").value;
+ const text = $("input").value;
+
+ if(!text) {
+  status("Введи текст для шифрування.","error");
+  return;
+ }
+
+ if(password.length < 12) {
+  status("Пароль має містити щонайменше 12 символів.","error");
+  return;
+ }
+
+ if(encoder.encode(password).length > 1024) {
+  status("Пароль занадто довгий.","error");
+  return;
+ }
+
+ if(password !== confirm) {
+  status("Паролі не збігаються.","error");
+  return;
+ }
+
+ setBusy(true);
+ status("Створюємо ключ і шифруємо повідомлення...");
+
+ try {
+
+  // Нова випадкова сіль
+  const salt = crypto.getRandomValues(
+   new Uint8Array(SALT_LENGTH)
+  );
+
+  // Новий випадковий IV
+  const iv = crypto.getRandomValues(
+   new Uint8Array(IV_LENGTH)
+  );
+
+  const key = await deriveKey(password,salt);
+
+  const encrypted = await crypto.subtle.encrypt(
+   {
+    name:"AES-GCM",
+    iv:iv,
+    tagLength:128
+   },
+   key,
+   encoder.encode(text)
+  );
+
+  // Формат контейнера
+  const packageData = {
+   format:"TEXT-ENCRYPTOR",
+   version:1,
+   algorithm:"AES-256-GCM",
+   kdf:"PBKDF2-SHA256",
+   iterations:ITERATIONS,
+   salt:toBase64(salt),
+   iv:toBase64(iv),
+   data:toBase64(new Uint8Array(encrypted))
+  };
+
+  const result = JSON.stringify(packageData,null,2);
+
+  $("output").value = result;
+  updateCounters();
+
+  status(
+   "Успішно! Повідомлення зашифровано AES-256-GCM.",
+   "success"
+  );
+
+  toast("Шифрування завершено!");
+
+ } catch(error) {
+
+  console.error(error);
+  status("Не вдалося зашифрувати повідомлення.","error");
+
+ } finally {
+
+  setBusy(false);
+
+ }
+
+}
+
+
+// ====================================
+// РОЗШИФРУВАННЯ
+// ====================================
+
+async function decryptText() {
+
+ if(busy) return;
+
+ if(!cryptoAvailable()) {
+  status("Потрібен захищений HTTPS-контекст.","error");
+  return;
+ }
+
+ const password = $("password").value;
+ const text = $("input").value.trim();
+
+ if(!password) {
+  status("Введи пароль для розшифрування.","error");
+  return;
+ }
+
+ if(!text) {
+  status("Встав зашифрований контейнер.","error");
+  return;
+ }
+
+ setBusy(true);
+ status("Перевіряємо контейнер і розшифровуємо...");
+
+ try {
+
+  const packageData = JSON.parse(text);
+
+  if(
+   packageData.format !== "TEXT-ENCRYPTOR" ||
+   packageData.version !== 1 ||
+   packageData.algorithm !== "AES-256-GCM" ||
+   packageData.kdf !== "PBKDF2-SHA256"
+  ) {
+   throw new Error("Невідомий формат контейнера.");
+  }
+
+  if(packageData.iterations !== ITERATIONS) {
+   throw new Error("Непідтримувані параметри контейнера.");
+  }
+
+  const salt = fromBase64(packageData.salt);
+  const iv = fromBase64(packageData.iv);
+  const data = fromBase64(packageData.data);
+
+  if(salt.length !== SALT_LENGTH || iv.length !== IV_LENGTH) {
+   throw new Error("Некоректні криптографічні параметри.");
+  }
+
+  if(data.length < 16 || data.length > 10_000_000) {
+   throw new Error("Некоректний розмір повідомлення.");
+  }
+
+  const key = await deriveKey(password,salt);
+
+  const decrypted = await crypto.subtle.decrypt(
+   {
+    name:"AES-GCM",
+    iv:iv,
+    tagLength:128
+   },
+   key,
+   data
+  );
+
+  const result = decoder.decode(decrypted);
+
+  $("output").value = result;
+  updateCounters();
+
+  status(
+   "Успішно! Пароль правильний, цілісність перевірена.",
+   "success"
+  );
+
+  toast("Розшифрування завершено!");
+
+ } catch(error) {
+
+  console.error(error);
+
+  $("output").value = "";
+
+  status(
+   "Не вдалося розшифрувати. Перевір пароль і цілісність контейнера.",
+   "error"
+  );
+
+ } finally {
+
+  setBusy(false);
+
+ }
+
+}
+
+
+// ====================================
+// ЛІЧИЛЬНИКИ
+// ====================================
+
+function updateCounters() {
+ $("inputCount").textContent = $("input").value.length;
+ $("outputCount").textContent = $("output").value.length;
+}
+
+$("input").addEventListener("input",updateCounters);
+$("output").addEventListener("input",updateCounters);
+
+
+// ====================================
+// КОПІЮВАННЯ
+// ====================================
+
+async function copyResult() {
+
+ const text = $("output").value;
+
+ if(!text) {
+  toast("Немає результату.");
+  return;
+ }
+
+ try {
+  await navigator.clipboard.writeText(text);
+  toast("Скопійовано!");
+ } catch(error) {
+  $("output").select();
+
+  if(document.execCommand("copy")) {
+   toast("Скопійовано!");
+  } else {
+   toast("Не вдалося скопіювати.");
+  }
+ }
+
+}
+
+
+// ====================================
+// ЗАВАНТАЖЕННЯ ФАЙЛІВ
+// ====================================
+
+function downloadFile(text,name) {
+
+ const blob = new Blob(
+  [text],
+  {type:"text/plain;charset=utf-8"}
+ );
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = name;
+ link.click();
+
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function downloadResult() {
+
+ const text = $("output").value;
+
+ if(!text) {
+  toast("Немає результату.");
+  return;
+ }
+
+ downloadFile(text,"encrypted_message.txt");
+ toast("Файл збережено!");
+}
+
+function downloadInput() {
+
+ const text = $("input").value;
+
+ if(!text) {
+  toast("Немає оригінального тексту.");
+  return;
+ }
+
+ downloadFile(text,"original_message.txt");
+ toast("Файл збережено!");
+}
+
+
+// ====================================
+// ІМПОРТ ФАЙЛІВ
+// ====================================
+
+$("fileInput").addEventListener("change",async function() {
+
+ const file = this.files[0];
+
+ if(!file) return;
+
+ if(file.size > 10_000_000) {
+  toast("Файл завеликий (максимум 10 МБ).");
+  this.value = "";
+  return;
+ }
+
+ try {
+
+  $("input").value = await file.text();
+  updateCounters();
+
+  status("Файл успішно завантажено.","success");
+  toast("Імпорт завершено!");
+
+ } catch(error) {
+
+  toast("Не вдалося прочитати файл.");
+
+ }
+
+ this.value = "";
+
+});
+
+
+// ====================================
+// ТЕМА
+// ====================================
+
+function toggleTheme() {
+
+ document.body.classList.toggle("light");
+
+ try {
+  localStorage.setItem(
+   "te_theme",
+   document.body.classList.contains("light") ? "light" : "dark"
+  );
+ } catch(error) {}
+
+}
+
+
+// ====================================
+// ПАРОЛЬ
+// ====================================
+
+function togglePassword() {
+
+ const field = $("password");
+
+ field.type = field.type === "password" ? "text" : "password";
+
+}
+
+
+// ====================================
+// ОЧИЩЕННЯ
+// ====================================
+
+function clearAll() {
+
+ if(busy) return;
+
+ $("input").value = "";
+ $("output").value = "";
+ $("password").value = "";
+ $("confirm").value = "";
+
+ updateCounters();
+
+ status("Усі поля очищено.");
+
+ toast("Готово!");
+
+}
+
+
+// ====================================
+// ІНФОРМАЦІЯ
+// ====================================
+
+function showSecurityInfo() {
+
+ alert(
+  "TEXT ENCRYPTOR ULTRA 4.0\n\n" +
+  "AES-256-GCM\n" +
+  "PBKDF2-SHA256\n" +
+  "600000 ітерацій\n" +
+  "Випадкова сіль: 16 байтів\n" +
+  "Випадковий IV: 12 байтів\n" +
+  "Authentication tag: 128 біт\n\n" +
+  "Пароль не записується у файл."
+ );
+
+}
+
+
+// ====================================
+// ЗАПУСК
+// ====================================
+
+try {
+ if(localStorage.getItem("te_theme") === "light") {
+  document.body.classList.add("light");
+ }
+} catch(error) {}
+
+updateCounters();
+
+if(!cryptoAvailable()) {
+ status(
+  "Увага: відкрий сайт через HTTPS, щоб увімкнути шифрування.",
+  "error"
+ );
+}
+
+</script>
+
+</body>
+</html>
